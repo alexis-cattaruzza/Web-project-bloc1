@@ -1,0 +1,55 @@
+<div class="row ">
+    
+        <h1 class = "title"> Decoration Item Details </h1>
+        {{#if decoration}}
+        <div class="col-md-0"></div>
+        <div class="col-md-5 d-inline-left ">
+        <div class="decoration-details-font">
+            {{decoration.name}}
+        </div>
+        <div class="decoration-details-font">
+        <p>
+            {{decoration.price}} $
+        </p> 
+        </div>
+        <div>
+            {{#if session.connected}}
+            <div>
+                {{#if isFavorite}}
+                <form method="post" action="/decorations/deleteFavorite">
+                    
+                    <input type="hidden" name="name" value="{{decoration.name}}">
+                    <input type="hidden" name="price" value="{{decoration.price}}">
+                    <input type="hidden" name="description" value="{{decoration.description}}">
+
+                    <label class="decoration_label">It's in your favorite</label>
+                    <input type="submit" value="Delete favorite" id="decoration_details_submit" />
+                </form>
+                {{else}}
+                <form method="post" action="/decorations/addFavorite">
+                    <label class="decoration_label">Favorite </label>
+
+                    <input type="hidden" name="name" value="{{decoration.name}}">
+                    <input type="hidden" name="price" value="{{decoration.price}}">
+                    <input type="hidden" name="description" value="{{decoration.description}}">
+                    
+                    <input type="checkbox" name="favorite" value="favorite" class="decoration-checkbox"> 
+                    <input type="submit" value="Add favorite" id="decoration_details_submit"/>
+                </form>
+                {{/if}}
+            </div>
+            {{/if}} 
+            <div>
+                <h2 class="decoration-details-font">Description : </h2> 
+                <p id="text-description">{{decoration.description}}</p>         
+            </div>   
+                  
+        </div>
+        </div>
+    <div class="col-md-8 d-inline-right ">
+        <img src = {{decoration.picture}} alt="image decoration_item" id="decoration-details-img">
+    </div>
+    
+    {{/if}}
+    
+</div>

@@ -1,0 +1,46 @@
+<div>
+    <div class="row">
+        <div class="wrapper fadeInDown">
+            <div id="formContent">
+                <h1 class="title">Create your account !</h1>
+
+                <form method="post" action="/users/adduser">
+                    <div>
+                        <input type="text" class="fadeIn first fieldbackground" name="userFirstName"
+                            placeholder="Firstname" value="" required />
+                    </div>
+                    <div>
+                        <input type="text" class="fadeIn second fieldbackground" name="userLastName"
+                            placeholder="Lastname" value="" required />
+                    </div>
+                    <div>
+                        <input type="email" class="fadeIn third fieldbackground" name="userEmail" placeholder="Email"
+                            value="" required />
+                    </div>
+                    <div>
+                        <input type="password" class="fadeIn fourth fieldbackground" name="userPassword"
+                            placeholder="Password" value="" required />
+                    </div>
+                    <div>
+                        <input type="password" class="fadeIn fifth fieldbackground" name="userPasswordConfirmation"
+                            placeholder="Confirm Your Password" value="" required />
+                    </div>
+
+                    <div>
+                        <input type="submit" class="fadeIn sixth" value="Register">
+                    </div>
+                    {{#if errors}}
+                    <div class="alert alert-warning">
+                        Error : {{errors}}
+                    </div>
+                    {{/if}}
+                </form>
+
+                <div id="formFooter">
+                    Already have an account ? <a class="underlineHover" href="/users/login"> Log In here ! </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

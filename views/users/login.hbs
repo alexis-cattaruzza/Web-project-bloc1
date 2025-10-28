@@ -1,0 +1,31 @@
+<div>
+    <div class="row">
+        <div class="wrapper fadeInDown">
+            <div id="formContent">
+                <h1 class="title">Log In !</h1>
+
+                <form method="post" action="/users/loginuser">
+                    <div>
+                        <input type="email" class="fadeIn first fieldbackground" name="userEmail" placeholder="Email"
+                            value="" required />
+                    </div>
+                    <div>
+                        <input type="password" class="fadeIn second fieldbackground" name="userPassword"
+                            placeholder="Password" value="" required />
+                    </div>
+                    {{#if errors}}
+                    <div class="alert alert-warning">
+                        Error : {{errors}}
+                    </div>
+                    {{/if}}
+                    <input type="submit" class="fadeIn third" value="Log In">
+                </form>
+
+                <div id="formFooter">
+                    Not already registered ? <a class="underlineHover" href="/users/register"> Create an account here !
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

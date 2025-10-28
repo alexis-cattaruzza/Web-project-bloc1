@@ -1,0 +1,56 @@
+<section>
+    <h1 class="title">Customer Service</h1>
+
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-6 left">
+                <h4 class="customer-service-title">Active Tickets</h4>
+                <div class="list-group customer-ticket-list">
+                    {{#unless nbactiveticket}}
+                        <a class="list-group-item list-group-item-light text-center"><b>You have no active ticket</b></a>
+                    {{else}}
+                        {{#each ticketlist }}
+                            {{#if this.is_active}}
+                                <a href="http://localhost:3000/customerservices/ticket?id={{this.id_ticket}}" class="list-group-item list-group-item-action list-group-item-light text-center"><b>Ticket n°{{this.id_ticket}}</b> - {{this.subject}}</a>
+                            {{/if}}
+                        {{/each}}
+                    {{/unless}}
+                </div>
+                <h4 class="customer-service-title">Closed Tickets</h4>
+                <div class="list-group customer-ticket-list">
+                    {{#unless nbclosedtickets}}
+                        <a class="list-group-item list-group-item-light text-center"><b>You have no closed ticket</b></a>
+                    {{else}}
+                        {{#each ticketlist }}
+                            {{#unless this.is_active}}
+                                <a href="http://localhost:3000/customerservices/ticket?id={{this.id_ticket}}" class="list-group-item list-group-item-action list-group-item-light text-center"><b>Ticket n°{{this.id_ticket}}</b> - {{this.subject}}</a>
+                            {{/unless}}
+                        {{/each}}
+                    {{/unless}}
+                </div>
+            </div>
+            <div class="col-md-6 right">
+                <div class="wrapper">
+                    <div id="formContent">
+                        <h1 class="title">New Ticket</h1>
+                        <form method="post" action="/customerservices/newticket" enctype="multipart/form-data">
+                            <div>
+                                <input type="text" name="subject" placeholder="Subject" value="" required />
+                            </div>
+                            <div class="new-ticket-file">
+                                <label>Picture (Optional)</label>
+                                <input class="form-control" type="file" name="ticketpicture"> 
+                            </div>
+                            <div>
+                                <label>Message</label>
+                                <textarea type="text" name="message" rows="3"></textarea>
+                            </div>
+                            <input type="submit" value="Create Ticket">
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</section>

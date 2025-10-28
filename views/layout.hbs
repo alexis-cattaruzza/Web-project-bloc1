@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>Classy House</title>
+
+  <script>
+    function updateMenu() {
+      if (window.innerWidth < 768) {
+        header.innerHTML = `
+          <div class="container-fluid">
+          <div class="row">
+          <div class="col-md-1">
+          <a href="/" class="a_logo">
+          <img src="/images/logo.jpeg" alt="logo">
+          </a>
+          </div>
+
+          <div class="col-md-11">
+          <div class="btn-group">
+          <button type="button" class="btn btn-dropwn" data-toggle="dropdown">
+          Menu <span class="caret"></span></button>
+          <ul class="dropdown-menu" role="menu">
+          <li><a class="dropwn-word" href="/curtains">Curtains personalization</a></li>
+          <li><a class="dropwn-word" href="/decorations">Decoration Items</a></li>
+          {{#if session.connected}}
+          {{#if session.admin}}
+          <li><a class="dropwn-word" href="/curtains/ordersList">Orders List</a></li>
+          <li><a class="dropwn-word" href="/decorations/creation">Decoration Items Creation</a></li>
+          <li><a class="dropwn-word" href="/customerservices/ticketlist">Tickets List</a></li>
+          {{else}}
+          <li><a class="dropwn-word" href="/curtains/ordersList">Orders</a></li>
+          <li><a class="dropwn-word" href="/customerservices">Customer service</a></li>
+          {{/if}}
+          {{/if}}
+          </ul>
+          </div>
+          {{#if session.connected}}
+          <a class="btn btn-primary right" href="/users/logout"> Log Out</a>
+          {{else}}
+          <a class="btn btn-primary right" href="/users/login"> Log In </a>
+          <a class="btn btn-primary right" href="/users/register"> Register </a>
+          {{/if}}
+          </div>
+          </div>
+          </div>
+          `
+
+      } else {
+        header.innerHTML = `
+          <div class="container-fluid">
+          <div class="row">
+          <div class="col-md-1">
+          <a href="/" class="a_logo">
+          <img src="/images/logo.jpeg" alt="logo">
+          </a>
+          </div>
+          <div class="col-md-11">
+          <nav>
+          <ul>
+          <li class="left"> <a class="btn btn-primary" href="/curtains"> Curtains personalization</a></li>
+          <li class="left"> <a class="btn btn-primary" href="/decorations"> Decoration Items</a></li>
+          {{#if session.connected}}
+          {{#if session.admin}}
+          <li class="left"> <a class="btn btn-primary" href="/curtains/ordersList"> Orders List </a></li>
+          <li class="left"> <a class="btn btn-primary" href="/decorations/creation"> Decoration Items Creation</a>
+          </li>
+          <li class="left"> <a class="btn btn-primary" href="/customerservices/ticketlist"> Tickets List </a></li>
+          {{else}}
+          <li class="left"> <a class="btn btn-primary" href="/curtains/ordersList"> Orders </a></li>
+          <li class="left"> <a class="btn btn-primary" href="/customerservices"> Customer service </a></li>
+          {{/if}}
+          <li class="right"> <a class="btn btn-primary" href="/users/logout"> Log Out</a></li>
+          {{else}}
+          <li class="right"> <a class="btn btn-primary" href="/users/register"> Register </a></li>
+          <li class="right"> <a class="btn btn-primary" href="/users/login"> Log In </a></li>
+          {{/if}}
+          </ul>
+          </nav>
+          </div>
+          </div>
+          </div>
+          `
+      }
+    }
+    window.onload = updateMenu;
+    window.onresize = updateMenu;
+  </script>
+
+  <link rel="shortcut icon" href="#">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-KK94CHFLLe+nY2dmCWGMq91rCGa5gtU4mk92HdvYe+M/SXH301p5ILy+dN9+nJOZ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+  <link rel='stylesheet' href='/stylesheets/style.css' />
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+</head>
+
+<body>
+  <header id="header">
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-md-1">
+          <a href="/" class="a_logo">
+            <img src="/images/logo.jpeg" alt="logo">
+          </a>
+        </div>
+
+        <div class="col-md-11">
+          <div class="btn-group">
+            <button type="button" class="btn btn-dropwn" data-toggle="dropdown">
+              Menu <span class="caret"></span></button>
+            <ul class="dropdown-menu" role="menu">
+              <li><a class="dropwn-word" href="/curtains">Curtains personalization</a></li>
+              <li><a class="dropwn-word" href="/decorations">Decoration Items</a></li>
+              {{#if session.connected}}
+                {{#if session.admin}}
+                  <li><a class="dropwn-word" href="/curtains/ordersList">Orders List</a></li>
+                  <li><a class="dropwn-word" href="/decorations/creation">Decoration Items Creation</a></li>
+                  <li><a class="dropwn-word" href="/customerservices/ticketlist">Tickets List</a></li>
+                {{else}}
+                  <li><a class="dropwn-word" href="/curtains/ordersList">Orders</a></li>
+                  <li><a class="dropwn-word" href="/customerservices">Customer service</a></li>
+                {{/if}}
+              {{/if}}
+            </ul>
+          </div>
+          {{#if session.connected}}
+            <a class="btn btn-primary right" href="/users/logout"> Log Out</a>
+          {{else}}
+            <a class="btn btn-primary right" href="/users/login"> Log In </a>
+            <a class="btn btn-primary right" href="/users/register"> Register </a>
+          {{/if}}
+        </div>
+      </div>
+    </div>
+  </header>
+
+  {{{body}}}
+
+  <footer>
+    <p>
+      Groupe 25 ~ Cattaruzza Alexis ~ Debin Pierre-Alexandre ~ Devos Thibaut
+    </p>
+    <div class="mx-1">
+      We are a group of three students who have been given the task of creating this website for
+      selling curtains and decorative items. We are students at the Institut Paul Lambin in Brussels. Welcome to you and
+      have a nice trip in the wonderful world of interior decoration.
+    </div>
+  </footer>
+</body>
+
+</html>

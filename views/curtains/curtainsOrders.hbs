@@ -1,0 +1,43 @@
+<div>
+    <div class="row">
+        <div class="wrapper fadeInDown">
+            <div id="formContent">
+                <h1 class="title">Here is your quotation</h1>
+
+                <form method="post" action="/curtains/addOrder">
+                    <input type="hidden" name="fabric" value="{{fabric}}">
+                    <h2 class="important-word fadeIn first">{{name}} - {{color}}</h2>
+                    <h5 class="italic fadeIn second">{{description}}</h5>
+                    <div class="quotation-text fadeIn second">
+                        These curtains are priced at <span class="important-word">{{price}}</span>€/m².
+                        <input type="hidden" name="width" value="{{width}}">
+                        <br> Your dimensions are <span class="important-word">width {{width}}cm</span>
+                        <input type="hidden" name="height" value="{{height}}">
+                        and <span class="important-word">height {{height}}cm</span>.
+                        <input type="hidden" name="quotation" value="{{quotation}}">
+                        <br>They will cost you : <span class="important-word">{{quotation}}€</span>.
+                    </div>
+                    {{#if session.connected}}
+                    <div>
+                        <input type="submit" class="fadeIn third" value="Confirm and order">
+                    </div>
+                </form>
+                <div id="formFooter">
+                    Not convinced of your choice? <a class="underlineHover" href="/curtains"> Change it here !</a>
+                </div>
+                {{else}}
+                <div class="quotation-text fadeIn third">
+                    You must be logged in to make an order.
+                </div>
+                <div id="formFooter fadeIn fourth">
+                    Already have an account ? <a class="underlineHover" href="/users/login"> Log In here ! </a>
+                    Not already registered ? <a class="underlineHover" href="/users/register"> Create an account
+                        here !
+                    </a>
+                </div>
+                {{/if}}
+
+            </div>
+        </div>
+    </div>
+</div>

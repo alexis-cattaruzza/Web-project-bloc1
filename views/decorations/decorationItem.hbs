@@ -1,0 +1,58 @@
+<div>
+    <div class="row">
+        <h1 class = "title">All Our Decorations Items</h1>
+            
+    
+        <div >
+        <form method = "get" action="/decorations/filter">
+            
+            <label class="decoration_label"> Filter by...</label>
+            <select name="filterItem" class=" btn btn-dropwn fabric-dropwn" data-toggle="dropdown" id="decoration_select">
+            <option value="price-desc" {{#if (eq defaultSortBy 'price-desc')}} selected {{/if}}>Price, High to Low</option>
+            <option value="price-asc" {{#if (eq defaultSortBy 'price-asc')}} selected {{/if}} >Price, Low to High</option>
+            <option value="date-desc" {{#if (eq defaultSortBy 'date-desc')}} selected {{/if}}>Date Added, New to Old</option>
+            <option value="date-asc" {{#if (eq defaultSortBy 'date-asc')}} selected {{/if}}>Date Added, Old to New</option>
+            </select>
+
+            <input type="submit" value="Filter" id="decoration_submit"/>
+                
+        </form> 
+        {{#if session.connected}}
+        <form method="get" action="/decorations/favoriteList" class = "right">
+            
+            <label class="decoration_label"> Show only favorite items </label> 
+            <input class="decoration-checkbox" type="checkbox" name="favorite" value="favorite" >
+            
+            <input type="submit" value="Sort" id="decoration_submit_favorite"/>
+            
+        </form>
+        {{/if}} 
+        </div>
+        <div class="col-md-2"></div>
+        <div class="col-md-8">
+            <div class="panel-body" >
+                <table class="table table-bordered">
+                    <thead>
+                    <tr>
+                            <th>Name</th>
+                            <th>Price ($)</th>
+                            <th>Date Added</th>
+                        </tr> 
+                    </thead>
+                    {{#each decorationsTable}}
+
+                    <tbody>
+                        <tr> 
+                            <td><a href="http://localhost:3000/decorations/details?id={{this.id_decoration_item}}"> {{this.name}} </a></td>
+                            <td> {{this.price}} </td>
+                            <td>{{this.date_added}} </td>
+                        </tr>
+                    </tbody>    
+                        {{/each}}
+                    
+                </table>
+            </div>
+        </div>
+        
+    </div>
+</div>

@@ -1,0 +1,32 @@
+<div>
+    <div class="row">
+        <div class="wrapper fadeInDown">
+            <div id="formContent">
+                <h1 class="title">Create new item of decoration</h1>
+
+                <form method="post" action="/decorations/addDecoration" enctype="multipart/form-data">
+                    <div>
+                        <input type="text" class="fadeIn first fieldbackground" name="nameItem" placeholder="Item name"
+                            value="" required />
+                    </div>
+                    <div>
+                        <input type="number" min = '0' max="100000" step="1" class="fadeIn first fieldbackground" name="priceItem"
+                             placeholder="Price" required />
+                    </div>
+                    <div >
+                        <input type="file" class="fadeIn first fieldbackground" name="pictureItem" id="pictureItemCreation"
+                            placeholder="Picture"  required />
+                    </div>
+                    <div>               
+                        <input type="text" class="fadeIn first fieldbackground" name="descriptionItem" id="descriptionItemCreation"
+                            placeholder="Description"  required />
+                    </div>
+
+                
+                    <input type="submit" value="Create the new decoration item" id="submitDecoration"/>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>

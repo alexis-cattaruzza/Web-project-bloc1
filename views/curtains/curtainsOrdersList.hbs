@@ -1,0 +1,65 @@
+<div>
+    <div class="row">
+        {{#if session.admin}}
+        <h1 class="title">All The Orders</h1>
+        {{else}}
+        <h1 class="title">All Your Orders</h1>
+        {{/if}}
+        <div class="col-md-2"></div>
+        <div class="col-md-8">
+            <div class="panel panel-default panel-table">
+                <div class="panel-body">
+                    <table class="table table-bordered">
+                        <tr>
+                            {{#if session.admin}}
+                            <th>User</th>
+                            {{/if}}
+                            <th>Order Number</th>
+                            <th>Date and time</th>
+                            <th>Status</th>
+                        </tr>
+                        {{#if session.admin}}
+                        {{#each ordersList}}
+                        <tr>
+                            <td class="user">{{user_lastname}} {{user_firstname}}</td>
+                            <td>{{orders_number}}</td>
+                            <td>{{creation_date_time}}</td>
+                            <td>
+                                <form method="post" action="/curtains/updateOrderStatus">
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="status" value="{open}" 
+                                            {{#if (eq status "open" )}}checked{{/if}}>
+                                        <label class="form-check-label">Open</label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="status" value="paid" 
+                                            {{#if (eq status "paid" )}}checked{{/if}}>
+                                        <label class="form-check-label">Paid</label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="status" value="sent" 
+                                            {{#if (eq status "sent" )}}checked{{/if}}>
+                                        <label class="form-check-label">Sent</label>
+                                    </div>
+                                    <input type="hidden" name="order_number" value="{{orders_number}}">
+                                    <button type="submit" class="btn btn-primary">Modify</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {{/each}}
+                        {{else}}
+                        {{#each ordersList}}
+                        <tr>
+                            <td>{{orders_number}}</td>
+                            <td>{{creation_date_time}}</td>
+                            <td>{{status}}</td>
+                        </tr>
+                        {{/each}}
+                        {{/if}}
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-2"></div>
+    </div>
+</div>

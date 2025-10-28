@@ -1,0 +1,15 @@
+<section>
+    <h1 class="title">Ticket List</h1>
+
+    {{#unless nbactivetickets}}
+        <h2>Aucun ticket actif</h2>
+    {{else}}
+        <div class="m-5">
+            <a class="list-group-item list-group-item-action list-group-item-light text-center disabled"><b class="left">Ticket Number&nbsp;&nbsp; - &nbsp;&nbsp;Subject</b><b>&nbsp;</b><b class="right">Open Date</b></a>
+            {{#each ticketlist }}
+                <a href="http://localhost:3000/customerservices/ticket?id={{this.id_ticket}}" class="list-group-item list-group-item-action list-group-item-light text-center"><b class="left">Ticket n°{{this.id_ticket}} &nbsp;&nbsp;-&nbsp;&nbsp; {{this.subject}}</b> <b>&nbsp;</b> <b class="right">{{this.creation_date_time}}</b></a>
+            {{/each}}
+        </div>
+    {{/unless}}
+
+</section>

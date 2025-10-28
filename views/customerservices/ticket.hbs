@@ -1,0 +1,70 @@
+<section>
+  
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col wrapper text-center">
+        <h3 class="wrapper">{{ticket.subject}}</h3>
+      </div>
+      <div class="col wrapper text-center">
+        {{#if ticket.picture}}
+          <img class="ticket-picture wrapper" src={{ticket.picture}} alt="Photo du ticket">
+        {{else}}
+          <img class="ticket-picture wrapper" src="/images/ticket-no-picture.jpg" alt="Photo du ticket">
+        {{/if}}
+      </div>
+      <div class="col wrapper text-center">
+        <h3 class="wrapper">{{user.firstname}} {{user.lastname}}</h3>
+      </div>
+    </div>
+  </div>
+
+  <div id="table-date-creation" class="container-fluid mb-5">
+    <div class="row">
+      <div class="col-md-5 text-center">
+        <div class="border-top border-dark mb-5 ticket-border-date-creation left"></div>
+      </div>
+      <div class="col text-center">
+        <h4 id="ticket-text-date-creation">Ticket Opened on {{ticket.creation_date_time}}</h4>
+      </div>
+      <div class="col-md-5 text-center">
+        <div class="border-top border-dark mb-5 ticket-border-date-creation right"></div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    {{#each messages}}
+      {{#if (eq user ../user.id_user )}}
+        <div id="ticket-message-right">
+          <p id="ticket-message-date-right">{{../user.firstname}} {{../user.lastname}} - {{this.date_sended}}</p>
+          <p id="ticket-message-user">{{this.message}}</p>
+        </div>
+      {{else}}
+        <div id="ticket-message-left">
+          <p id="ticket-message-date-left">{{this.date_sended}} - Admin</p>
+          <p id="ticket-message-admin">{{this.message}}</p>
+        </div>
+      {{/if}}
+    {{/each}}
+  </div>
+
+  {{#if ticket.is_active}}
+    <div>
+      <form method="post" action="/customerservices/sendmessage">
+        <div class="row">
+          <input type="hidden" name="ticketid" value={{ticket.id_ticket}} />
+          <input id="ticket-write-message" class="left" type="text" name="message" placeholder="Write a message..." value="" required />
+          <input id="ticket-button-send-message" class="right" type="submit" value="Send">
+        </div>
+      </form>
+      {{#if isadmin}}
+        <form method="post" action="/customerservices/closeticket">
+          <input type="hidden" name="ticketid" value={{ticket.id_ticket}} />
+          <input id="ticket-button-close" id="ticket-button-send-message" type="submit" value="Close Ticket">
+        </form>
+      {{/if}}
+    {{/if}}
+    
+  </div>
+
+</section>
